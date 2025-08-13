@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StarWings Airways</title>
+  <style>
+    /* Base styles and font */
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #faf7f7;
+      color: #222;
+      box-sizing: border-box;
+    }
+    a { color: inherit; text-decoration: none; }
+    /* Navigation Bar */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: linear-gradient(90deg, #b31b1b 0%, #8b0000 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 64px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    .navbar-logo {
+      font-size: 1.7rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+    .navbar-links {
+      display: flex;
+      gap: 32px;
+    }
+    .navbar-link {
+      color: #fff;
+      font-size: 1.08rem;
+      font-weight: 500;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-bottom 0.2s;
+    }
+    .navbar-link:hover, .navbar-link:focus {
+      color: #ffd6d6;
+      border-bottom: 2px solid #fff;
+    }
+    /* Responsive Navbar */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        height: auto;
+        padding: 0 16px;
+      }
+      .navbar-logo {
+        margin: 12px 0 4px 0;
+      }
+      .navbar-links {
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+      }
+      .navbar-link {
+        padding: 12px 0;
+        width: 100%;
+        border-bottom: none;
+        border-left: 4px solid transparent;
+      }
+      .navbar-link:hover, .navbar-link:focus {
+        border-left: 4px solid #fff;
+        border-bottom: none;
+      }
+    }
+    /* Hero Section */
+    .hero {
+      margin-top: 64px;
+      width: 100vw;
+      min-height: 600px;
+      background: url('https://via.placeholder.com/1920x600?text=Airplane+Sky') center center/cover no-repeat;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(30, 30, 30, 0.55);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+      text-align: center;
+      width: 100%;
+      padding: 0 16px;
+    }
+    .hero-title {
+      font-size: 2.8rem;
+      font-weight: bold;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+    .hero-tagline {
+      font-size: 1.35rem;
+      font-weight: 400;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+    @media (max-width: 768px) {
+      .hero {
+        min-height: 340px;
+      }
+      .hero-title {
+        font-size: 1.7rem;
+      }
+      .hero-tagline {
+        font-size: 1rem;
+      }
+    }
+    /* Flight Search Form */
+    .search-section {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      margin-top: -60px;
+      margin-bottom: 40px;
+      z-index: 10;
+      position: relative;
+    }
+    .search-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(139,0,0,0.10);
+      padding: 32px 32px 24px 32px;
+      min-width: 320px;
+      max-width: 600px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .search-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 24px;
+    }
+    .search-form label {
+      font-weight: 600;
+      color: #b31b1b;
+      margin-bottom: 4px;
+      display: block;
+      font-size: 1rem;
+    }
+    .search-form input, .search-form select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+      margin-bottom: 8px;
+      font-family: inherit;
+      background: #faf7f7;
+      transition: border 0.2s;
+    }
+    .search-form input:focus, .search-form select:focus {
+      border: 1.5px solid #b31b1b;
+      outline: none;
+    }
+    .search-form .full-width {
+      grid-column: 1 / -1;
+    }
+    .search-btn {
+      background: linear-gradient(90deg, #b31b1b 0%, #8b0000 100%);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 8px rgba(139,0,0,0.08);
+    }
+    .search-btn:hover, .search-btn:focus {
+      background: linear-gradient(90deg, #8b0000 0%, #b31b1b 100%);
+      box-shadow: 0 4px 16px rgba(139,0,0,0.13);
+    }
+    @media (max-width: 600px) {
+      .search-card {
+        padding: 18px 8px 14px 8px;
+        min-width: unset;
+      }
+      .search-form {
+        grid-template-columns: 1fr;
+        gap: 12px 0;
+      }
+      .search-form .full-width {
+        grid-column: 1;
+      }
+    }
+    /* Features Section */
+    .features-section {
+      max-width: 1100px;
+      margin: 0 auto 48px auto;
+      padding: 0 16px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .feature-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 16px rgba(139,0,0,0.07);
+      padding: 32px 18px 28px 18px;
+      text-align: center;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .feature-card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 8px 32px rgba(139,0,0,0.13);
+    }
+    .feature-title {
+      color: #b31b1b;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .feature-desc {
+      color: #444;
+      font-size: 1rem;
+      font-weight: 400;
+    }
+    @media (max-width: 900px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+    }
+    /* Footer */
+    .footer {
+      background: #333;
+      color: #fff;
+      text-align: center;
+      padding: 28px 10px 18px 10px;
+      font-size: 1rem;
+      margin-top: 48px;
+    }
+    .footer-links {
+      margin: 12px 0 0 0;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-link {
+      color: #b31b1b;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .footer-link:hover, .footer-link:focus {
+      color: #fff;
+      text-decoration: underline;
+    }
+    @media (max-width: 600px) {
+      .footer {
+        font-size: 0.95rem;
+        padding: 18px 4px 12px 4px;
+      }
+      .footer-links {
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="navbar-logo">StarWings Airways</div>
+    <div class="navbar-links">
+      <a href="#" class="navbar-link">Home</a>
+      <a href="#" class="navbar-link">Book</a>
+      <a href="#" class="navbar-link">Manage</a>
+      <a href="#" class="navbar-link">Experience</a>
+      <a href="#" class="navbar-link">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Fly with StarWings Airways</h1>
+      <p class="hero-tagline">Discover seamless travel with world-class service</p>
+    </div>
+  </section>
+
+  <!-- Flight Search Form -->
+  <section class="search-section">
+    <form class="search-card" id="flightSearchForm">
+      <div class="search-form">
+        <div>
+          <label for="from">From</label>
+          <input type="text" id="from" name="from" placeholder="Departure City or Airport" required>
+        </div>
+        <div>
+          <label for="to">To</label>
+          <input type="text" id="to" name="to" placeholder="Destination City or Airport" required>
+        </div>
+        <div>
+          <label for="departure">Departure</label>
+          <input type="date" id="departure" name="departure" required>
+        </div>
+        <div>
+          <label for="return">Return <span style="color:#888;font-weight:400;">(optional)</span></label>
+          <input type="date" id="return" name="return">
+        </div>
+        <div class="full-width">
+          <label for="class">Class</label>
+          <select id="class" name="class" required>
+            <option value="Economy">Economy</option>
+            <option value="Business">Business</option>
+            <option value="First Class">First Class</option>
+          </select>
+        </div>
+      </div>
+      <button class="search-btn" type="submit">Search Flights</button>
+    </form>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-title">Luxury Cabins</div>
+        <div class="feature-desc">Experience ultimate comfort and privacy in our spacious, elegantly designed cabins, tailored for your relaxation.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-title">Global Destinations</div>
+        <div class="feature-desc">Fly to over 150 destinations worldwide, connecting you to the heart of every continent with seamless service.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-title">Award-Winning Service</div>
+        <div class="feature-desc">Enjoy personalized attention from our world-class crew, recognized for excellence in hospitality and care.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div>© 2025 StarWings Airways. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="#" class="footer-link">Privacy Policy</a>
+      <a href="#" class="footer-link">Terms of Service</a>
+      <a href="#" class="footer-link">Contact Us</a>
+    </div>
+  </footer>
+
+  <script>
+    // Handle Flight Search Form Submission
+    document.getElementById('flightSearchForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      // Get form values
+      const from = document.getElementById('from').value.trim();
+      const to = document.getElementById('to').value.trim();
+      const departure = document.getElementById('departure').value;
+      const returnDate = document.getElementById('return').value;
+      const flightClass = document.getElementById('class').value;
+      // Format message
+      let msg = `Searching flights from ${from} to ${to} on ${departure}`;
+      if (returnDate) msg += `, return on ${returnDate}`;
+      msg += ` in ${flightClass} class.`;
+      alert(msg);
+    });
+  </script>
+</body>
+</html> 
